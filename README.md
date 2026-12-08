@@ -3,6 +3,8 @@
 GİB e-Fatura ve e-Arşiv (UBL-TR 1.2) XML faturalarını okur; satıcı, alıcı, kalemler, KDV dökümü ve toplamları çıkarır; **JSON**, **CSV** ve yazdırılabilir **HTML** (tarayıcıdan PDF) üretir.
 Bağımlılık yok, sadece Python standart kütüphanesi (`xml.etree`). Python 3.9+.
 
+**Tarayıcıda dene:** https://westrox1337.github.io/efatura-okuyucu/
+
 ```python
 from efatura_okuyucu import oku, json_metni, csv_metni, html_metni
 

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Fatura XML oku — efatura-okuyucu</title>
+<meta name="description" content="GİB e-Fatura ve e-Arşiv XML dosyasını tarayıcında oku: yazdırılabilir görünüm, JSON ve CSV. Dosya hiçbir yere gönderilmez.">
+<link rel="stylesheet" href="stil.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main class="genis">
+  <h1>e-Fatura XML oku</h1>
+  <p class="alt">GİB e-Fatura ve e-Arşiv (UBL-TR) XML dosyasını buraya bırak; yazdırılabilir fatura, JSON ve CSV çıkarır. Dosya tarayıcında okunur, hiçbir yere gönderilmez.</p>
+
+  <div class="kart">
+    <div id="birakma" class="birakma">
+      <p><strong>XML dosyalarını buraya sürükle</strong> ya da seç (birden fazla olabilir)</p>
+      <input id="dosya" type="file" accept=".xml,application/xml,text/xml" multiple aria-label="XML fatura dosyaları">
+      <p class="soluk" style="margin-top:12px">Elinde fatura yoksa örnek dene (hepsi uydurma veridir):
+        <a href="#" data-ornek="temel_satis.xml">temel satış</a> ·
+        <a href="#" data-ornek="tevkifat.xml">tevkifatlı</a> ·
+        <a href="#" data-ornek="ihracat_usd.xml">ihracat (USD)</a> ·
+        <a href="#" data-ornek="earsiv_internet.xml">e-Arşiv internet satışı</a></p>
+    </div>
+    <p id="hata" class="sonuc kotu" hidden role="alert"></p>
+    <div id="sonuc" hidden>
+      <div class="kaydir"><table class="liste" id="liste"></table></div>
+      <div class="dugmeler">
+        <button type="button" id="b-json">JSON indir</button>
+        <button type="button" id="b-csv">CSV indir (özet)</button>
+        <button type="button" id="b-csv-kalem" class="ikincil">CSV indir (kalemler)</button>
+        <button type="button" id="b-html" class="ikincil">Faturayı HTML indir</button>
+        <button type="button" id="b-yazdir" class="ikincil">Yazdır / PDF</button>
+      </div>
+      <p class="soluk">CSV, Türkçe Excel'de doğru açılsın diye noktalı virgülle ayrılır ve ondalık ayracı virgüldür. Yazdır'da "PDF olarak kaydet" seç.</p>
+      <iframe id="onizleme" class="onizleme" title="Fatura önizlemesi" sandbox="allow-same-origin allow-modals"></iframe>
+    </div>
+  </div>
+
+  <p class="soluk">Bu görünüm GİB'in resmi şablonu değildir; hukuki belge XML dosyasının kendisidir. Güvenlik için DOCTYPE/ENTITY içeren XML dosyaları reddedilir.</p>
+
+  <footer>Kaynak kodu ve Python kütüphanesi:
+    <a href="https://github.com/westrox1337/efatura-okuyucu">github.com/westrox1337/efatura-okuyucu</a></footer>
+</main>
+
+<script src="efatura-okuyucu.js"></script>
+<script>
+  const E = EfaturaOkuyucu, $ = (id) => document.getElementById(id);
+  let sonuclar = [], secili = 0;
+
+  function indir(ad, icerik, tur) {
+    const url = URL.createObjectURL(new Blob([icerik], { type: tur }));
+    const a = document.createElement("a");
+    a.href = url; a.download = ad; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const basarili = () => sonuclar.filter((s) => s.fatura).map((s) => [s.ad, s.fatura]);
+  const hucre = (satir, metin, sinif) => { const td = satir.insertCell(); td.textContent = metin; if (sinif) td.className = sinif; return td; };
+
+  function goster() {
+    const tablo = $("liste");
+    tablo.textContent = "";
+    const bas = tablo.createTHead().insertRow();
+    ["Dosya", "Fatura no", "Tarih", "Satıcı", "Alıcı", "Ödenecek", "Not"].forEach((b, i) => { const th = document.createElement("th"); th.textContent = b; if (i === 5) th.className = "sag"; bas.append(th); });
+    const govde = tablo.createTBody();
+    sonuclar.forEach((s, i) => {
+      const tr = govde.insertRow(); tr.dataset.i = i;
+      if (i === secili) tr.className = "secili";
+      hucre(tr, s.ad);
+      if (!s.fatura) { const td = hucre(tr, "Okunamadı: " + s.hata, "uyari"); td.colSpan = 6; }
+      else {
+        const f = s.fatura;
+        hucre(tr, f.no); hucre(tr, f.tarih); hucre(tr, E.gorunenAd(f.satici)); hucre(tr, E.gorunenAd(f.alici));
+        hucre(tr, f.toplamlar.odenecek ? E.trSayi(f.toplamlar.odenecek) + " " + f.para_birimi : "", "sag");
+        hucre(tr, f.uyarilar.length ? f.uyarilar.join("; ") : "Tutarlar tutuyor", f.uyarilar.length ? "uyari" : "");
+      }
+      tr.addEventListener("click", () => { secili = i; goster(); });
+    });
+    const s = sonuclar[secili];
+    $("onizleme").srcdoc = s && s.fatura ? E.htmlMetni(s.fatura) : "";
+    const hic = basarili().length === 0;
+    ["b-json", "b-csv", "b-csv-kalem"].forEach((id) => { $(id).disabled = hic; });
+    ["b-html", "b-yazdir"].forEach((id) => { $(id).disabled = !(s && s.fatura); });
+    $("sonuc").hidden = false;
+  }
+
+  async function yukle(dosyalar) {
+    $("hata").hidden = true;
+    sonuclar = [];
+    for (const d of dosyalar) {
+      try { sonuclar.push({ ad: d.ad, fatura: E.okuBayt(d.bayt) }); }
+      catch (e) { sonuclar.push({ ad: d.ad, hata: e.message }); }
+    }
+    secili = Math.max(0, sonuclar.findIndex((s) => s.fatura));
+    goster();
+  }
+
+  async function dosyalardan(liste) {
+    const dosyalar = [];
+    for (const f of liste) dosyalar.push({ ad: f.name, bayt: new Uint8Array(await f.arrayBuffer()) });
+    if (dosyalar.length) yukle(dosyalar);
+  }
+
+  $("dosya").addEventListener("change", (e) => dosyalardan(e.target.files));
+  const kutu = $("birakma");
+  ["dragenter", "dragover"].forEach((o) => kutu.addEventListener(o, (e) => { e.preventDefault(); kutu.classList.add("uzerinde"); }));
+  ["dragleave", "drop"].forEach((o) => kutu.addEventListener(o, (e) => { e.preventDefault(); kutu.classList.remove("uzerinde"); }));
+  kutu.addEventListener("drop", (e) => dosyalardan(e.dataTransfer.files));
+  document.querySelectorAll("[data-ornek]").forEach((a) => a.addEventListener("click", async (e) => {
+    e.preventDefault();
+    try {
+      const y = await fetch("ornek/" + a.dataset.ornek);
+      if (!y.ok) throw new Error("HTTP " + y.status);
+      yukle([{ ad: a.dataset.ornek, bayt: new Uint8Array(await y.arrayBuffer()) }]);
+    } catch (err) { $("hata").hidden = false; $("hata").textContent = "Örnek yüklenemedi: " + err.message; }
+  }));
+
+  const BOM = "\ufeff";
+  $("b-json").addEventListener("click", () => {
+    const l = basarili().map(([, f]) => f);
+    indir("faturalar.json", E.jsonMetni(l.length === 1 ? l[0] : l), "application/json");
+  });
+  $("b-csv").addEventListener("click", () => indir("faturalar.csv", BOM + E.csvMetni(basarili(), { ayirac: ";", virgul: true }), "text/csv"));
+  $("b-csv-kalem").addEventListener("click", () => indir("kalemler.csv", BOM + E.csvMetni(basarili(), { kalemler: true, ayirac: ";", virgul: true }), "text/csv"));
+  $("b-html").addEventListener("click", () => {
+    const f = sonuclar[secili].fatura;
+    indir((f.no || "fatura") + ".html", E.htmlMetni(f), "text/html");
+  });
+  $("b-yazdir").addEventListener("click", () => { const w = $("onizleme").contentWindow; w.focus(); w.print(); });
+</script>
+</body>
+</html>
