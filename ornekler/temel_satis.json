@@ -1,0 +1,189 @@
+{
+  "no": "ABC2026000000042",
+  "ettn": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "tarih": "2026-11-24",
+  "saat": "10:15:30",
+  "vade_tarihi": "2026-12-24",
+  "profil": "TEMELFATURA",
+  "tip": "SATIS",
+  "para_birimi": "TRY",
+  "kur": null,
+  "ubl_surumu": "2.1",
+  "ozellestirme": "TR1.2",
+  "satici": {
+    "kimlik": "1234567801",
+    "kimlik_tipi": "VKN",
+    "unvan": "ÖRNEK MOBİLYA SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+    "ad": "",
+    "soyad": "",
+    "vergi_dairesi": "Avcılar VD",
+    "adres": {
+      "sokak": "Atatürk Caddesi",
+      "bina_adi": "",
+      "bina_no": "12",
+      "kapi_no": "",
+      "mahalle": "Avcılar",
+      "il": "İstanbul",
+      "posta_kodu": "34320",
+      "ulke": "Türkiye"
+    },
+    "telefon": "0212 555 00 11",
+    "eposta": "muhasebe@ornek-mobilya.example",
+    "web": "https://ornek-mobilya.example",
+    "diger_kimlikler": {
+      "MERSISNO": "0123456789012345",
+      "TICARETSICILNO": "123456"
+    }
+  },
+  "alici": {
+    "kimlik": "9876543210",
+    "kimlik_tipi": "VKN",
+    "unvan": "DENEME BİLGİ TEKNOLOJİLERİ LİMİTED ŞİRKETİ",
+    "ad": "",
+    "soyad": "",
+    "vergi_dairesi": "Kadıköy VD",
+    "adres": {
+      "sokak": "İnönü Sokak",
+      "bina_adi": "",
+      "bina_no": "7/3",
+      "kapi_no": "",
+      "mahalle": "Kadıköy",
+      "il": "İstanbul",
+      "posta_kodu": "34710",
+      "ulke": "Türkiye"
+    },
+    "telefon": "",
+    "eposta": "info@deneme-bilgi.example",
+    "web": "",
+    "diger_kimlikler": {}
+  },
+  "kalemler": [
+    {
+      "sira": "1",
+      "kod": "MOB-001",
+      "ad": "Ofis Sandalyesi Ergonomik",
+      "aciklama": "Siyah, file sırtlıklı",
+      "miktar": "4",
+      "birim_kodu": "C62",
+      "birim": "Adet",
+      "birim_fiyat": "1500.00",
+      "iskonto_orani": "10.0",
+      "iskonto_tutari": "600.00",
+      "artirim_tutari": null,
+      "tutar": "5400.00",
+      "vergiler": [
+        {
+          "kod": "0015",
+          "ad": "KDV",
+          "oran": "20",
+          "matrah": "5400.00",
+          "tutar": "1080.00",
+          "muafiyet_kodu": "",
+          "muafiyet_nedeni": ""
+        }
+      ],
+      "tevkifatlar": []
+    },
+    {
+      "sira": "2",
+      "kod": "KTP-114",
+      "ad": "Python ile Veri Analizi (Kitap)",
+      "aciklama": "",
+      "miktar": "10",
+      "birim_kodu": "C62",
+      "birim": "Adet",
+      "birim_fiyat": "250.00",
+      "iskonto_orani": null,
+      "iskonto_tutari": null,
+      "artirim_tutari": null,
+      "tutar": "2500.00",
+      "vergiler": [
+        {
+          "kod": "0015",
+          "ad": "KDV",
+          "oran": "10",
+          "matrah": "2500.00",
+          "tutar": "250.00",
+          "muafiyet_kodu": "",
+          "muafiyet_nedeni": ""
+        }
+      ],
+      "tevkifatlar": []
+    },
+    {
+      "sira": "3",
+      "kod": "HZM-MNT",
+      "ad": "Montaj Hizmeti",
+      "aciklama": "",
+      "miktar": "2.5",
+      "birim_kodu": "HUR",
+      "birim": "Saat",
+      "birim_fiyat": "400.00",
+      "iskonto_orani": null,
+      "iskonto_tutari": null,
+      "artirim_tutari": null,
+      "tutar": "1000.00",
+      "vergiler": [
+        {
+          "kod": "0015",
+          "ad": "KDV",
+          "oran": "20",
+          "matrah": "1000.00",
+          "tutar": "200.00",
+          "muafiyet_kodu": "",
+          "muafiyet_nedeni": ""
+        }
+      ],
+      "tevkifatlar": []
+    }
+  ],
+  "vergiler": [
+    {
+      "kod": "0015",
+      "ad": "KDV",
+      "oran": "20",
+      "matrah": "6400.00",
+      "tutar": "1280.00",
+      "muafiyet_kodu": "",
+      "muafiyet_nedeni": ""
+    },
+    {
+      "kod": "0015",
+      "ad": "KDV",
+      "oran": "10",
+      "matrah": "2500.00",
+      "tutar": "250.00",
+      "muafiyet_kodu": "",
+      "muafiyet_nedeni": ""
+    }
+  ],
+  "tevkifatlar": [],
+  "toplamlar": {
+    "kalem_toplami": "9500.00",
+    "iskonto_toplami": "600.00",
+    "artirim_toplami": null,
+    "vergisiz_toplam": "8900.00",
+    "vergili_toplam": "10430.00",
+    "odenecek": "10430.00",
+    "vergi_toplami": "1530.00",
+    "kdv_toplami": "1530.00",
+    "tevkifat_toplami": null
+  },
+  "notlar": [
+    "Yalnız on bin dört yüz otuz Türk Lirasıdır.",
+    "Ödeme 30 gün içinde yapılacaktır."
+  ],
+  "gonderim_sekli": "",
+  "internet_satisi": false,
+  "siparis_no": "SP-2026-0815",
+  "irsaliyeler": [
+    "IRS2026000000311"
+  ],
+  "odeme_yontemi": "42",
+  "iban": "TR330006100519786457841326",
+  "uyarilar": [],
+  "kdv_dokumu": {
+    "20": "1280.00",
+    "10": "250.00"
+  }
+}

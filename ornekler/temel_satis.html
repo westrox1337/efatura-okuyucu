@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Fatura (Temel) ABC2026000000042</title>
+<style>
+:root{--c:#1f2937;--m:#6b7280;--l:#e5e7eb;--a:#0f4c81}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:13px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--c);margin:0;background:#f3f4f6}
+.sayfa{max-width:210mm;margin:16px auto;background:#fff;padding:14mm;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.ust{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--a);padding-bottom:10px;margin-bottom:14px}
+.ust h1{margin:0;font-size:22px;color:var(--a)}
+.ust .alt{color:var(--m);margin-top:2px}
+table.bilgi{border-collapse:collapse}
+table.bilgi td{padding:1px 0 1px 12px;vertical-align:top}
+table.bilgi td:first-child{color:var(--m);text-align:right}
+.taraflar{display:flex;gap:12px;margin-bottom:14px}
+.kutu{flex:1;border:1px solid var(--l);border-radius:4px;padding:8px 10px}
+.kutu h3{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--m)}
+.kutu p{margin:0}
+table.kalemler{width:100%;border-collapse:collapse;margin-bottom:12px}
+table.kalemler th{background:var(--a);color:#fff;text-align:left;padding:5px 6px;font-size:11.5px}
+table.kalemler td{padding:5px 6px;border-bottom:1px solid var(--l);vertical-align:top}
+.sag{text-align:right;white-space:nowrap}
+.kucuk{color:var(--m);font-size:11.5px}
+.alt-blok{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+table.toplam{border-collapse:collapse;min-width:70mm;margin-left:auto}
+table.toplam td{padding:3px 6px}
+table.toplam tr.genel td{border-top:2px solid var(--a);font-weight:700;font-size:15px}
+table.vergi{border-collapse:collapse}
+table.vergi th,table.vergi td{padding:3px 8px;border-bottom:1px solid var(--l);text-align:right}
+table.vergi th:first-child,table.vergi td:first-child{text-align:left}
+.notlar{margin-top:12px;border-top:1px solid var(--l);padding-top:8px;font-size:12px}
+.notlar p{margin:2px 0}
+.uyari{margin-top:10px;padding:6px 8px;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;font-size:12px}
+.alt-yazi{margin-top:16px;color:var(--m);font-size:10.5px;border-top:1px solid var(--l);padding-top:6px}
+@page{size:A4;margin:10mm}
+@media print{body{background:#fff}.sayfa{box-shadow:none;margin:0;padding:0;max-width:none}.uyari{display:none}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <div class="ust">
+    <div><h1>e-Fatura (Temel)</h1><div class="alt">ETTN: f47ac10b-58cc-4372-a567-0e02b2c3d479</div></div>
+    <table class="bilgi"><tr><td>Fatura No</td><td>ABC2026000000042</td></tr><tr><td>Tarih</td><td>24.11.2026 10:15:30</td></tr><tr><td>Vade</td><td>24.12.2026</td></tr><tr><td>Fatura Tipi</td><td>Satış</td></tr><tr><td>Sipariş No</td><td>SP-2026-0815</td></tr><tr><td>İrsaliye</td><td>IRS2026000000311</td></tr></table>
+  </div>
+  <div class="taraflar">
+    <div class="kutu"><h3>Satıcı</h3><p><strong>ÖRNEK MOBİLYA SANAYİ VE TİCARET ANONİM ŞİRKETİ</strong><br>Atatürk Caddesi No:12 34320 Avcılar/İstanbul Türkiye<br>Vergi Dairesi: Avcılar VD<br>VKN: 1234567801<br>MERSISNO: 0123456789012345<br>TICARETSICILNO: 123456<br>Tel: 0212 555 00 11<br>E-posta: muhasebe@ornek-mobilya.example<br>Web: https://ornek-mobilya.example</p></div>
+    <div class="kutu"><h3>Alıcı</h3><p><strong>DENEME BİLGİ TEKNOLOJİLERİ LİMİTED ŞİRKETİ</strong><br>İnönü Sokak No:7/3 34710 Kadıköy/İstanbul Türkiye<br>Vergi Dairesi: Kadıköy VD<br>VKN: 9876543210<br>E-posta: info@deneme-bilgi.example</p></div>
+  </div>
+  <table class="kalemler">
+    <thead><tr><th>#</th><th>Mal / Hizmet</th><th class="sag">Miktar</th><th class="sag">Birim Fiyat</th><th class="sag">İskonto</th><th class="sag">KDV</th><th class="sag">KDV Tutarı</th><th class="sag">Tutar</th></tr></thead>
+    <tbody><tr><td>1</td><td>Ofis Sandalyesi Ergonomik<div class="kucuk">Siyah, file sırtlıklı</div><div class="kucuk">Kod: MOB-001</div></td><td class="sag">4 Adet</td><td class="sag">1.500,00</td><td class="sag">600,00 (%10)</td><td class="sag">KDV %20</td><td class="sag">1.080,00</td><td class="sag">5.400,00</td></tr><tr><td>2</td><td>Python ile Veri Analizi (Kitap)<div class="kucuk">Kod: KTP-114</div></td><td class="sag">10 Adet</td><td class="sag">250,00</td><td class="sag"></td><td class="sag">KDV %10</td><td class="sag">250,00</td><td class="sag">2.500,00</td></tr><tr><td>3</td><td>Montaj Hizmeti<div class="kucuk">Kod: HZM-MNT</div></td><td class="sag">2,5 Saat</td><td class="sag">400,00</td><td class="sag"></td><td class="sag">KDV %20</td><td class="sag">200,00</td><td class="sag">1.000,00</td></tr></tbody>
+  </table>
+  <div class="alt-blok">
+    <div><table class='vergi'><tr><th>Vergi</th><th>Matrah</th><th>Tutar</th><th></th></tr><tr><td>KDV %20</td><td>6.400,00</td><td>1.280,00</td><td style='text-align:left'></td></tr><tr><td>KDV %10</td><td>2.500,00</td><td>250,00</td><td style='text-align:left'></td></tr></table></div>
+    <table class="toplam"><tr class=''><td>Mal/Hizmet Toplamı</td><td class='sag'>9.500,00 TL</td></tr><tr class=''><td>Toplam İskonto</td><td class='sag'>600,00 TL</td></tr><tr class=''><td>Vergiler Hariç Tutar</td><td class='sag'>8.900,00 TL</td></tr><tr class=''><td>Hesaplanan KDV</td><td class='sag'>1.530,00 TL</td></tr><tr class=''><td>Vergiler Dahil Tutar</td><td class='sag'>10.430,00 TL</td></tr><tr class='genel'><td>Ödenecek Tutar</td><td class='sag'>10.430,00 TL</td></tr></table>
+  </div>
+  <div class='notlar'><p>Yalnız on bin dört yüz otuz Türk Lirasıdır.</p><p>Ödeme 30 gün içinde yapılacaktır.</p><p>IBAN: TR330006100519786457841326</p></div>
+  
+  <div class="alt-yazi">Para birimi: TRY. Bu görünüm efatura-okuyucu ile XML'den üretilmiştir; GİB'in resmi şablonu değildir, hukuki belge XML dosyasıdır. PDF için tarayıcıda Yazdır &rarr; PDF olarak kaydet.</div>
+</div>
+</body>
+</html>

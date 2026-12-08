@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efatura-okuyucu"
+version = "0.1.0"
+description = "GİB e-Fatura / e-Arşiv UBL-TR XML faturalarını okur; JSON, CSV ve yazdırılabilir HTML'e çevirir."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "westrox1337" }]
+keywords = ["e-fatura", "e-arşiv", "ubl-tr", "gib", "fatura", "xml"]
+
+[project.scripts]
+efatura-okuyucu = "efatura_okuyucu.__main__:main"
+
+[tool.setuptools]
+packages = ["efatura_okuyucu"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
